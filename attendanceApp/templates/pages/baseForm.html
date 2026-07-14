@@ -1,0 +1,26 @@
+{% extends 'base/base.html' %}
+
+{% block body %}
+
+<h1>{{title}}</h1>
+
+<form action="" method="post">
+    {% csrf_token %}
+
+    {{form.as_p}}
+
+    <input type="submit" value="{{btn}}" class="btn btn-primary">
+    
+    {% if request.path == '/' %}
+        <a href="/register">Click To register</a>
+    {% endif %}
+        
+</form>
+
+
+    
+{% endblock body %}
+
+
+
+    

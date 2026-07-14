@@ -1,0 +1,30 @@
+{% extends 'base/base.html' %}
+
+{% block body %}
+
+
+<table class="table">
+
+    <tr>
+        <th>SL</th>
+        <th>Student Name</th>
+        <th>Status</th>
+    </tr>
+
+    
+    {% for a in attendance %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{a.student.name}}</td>
+            <td>{{a.status}}</td>
+        </tr>
+    {% endfor %}
+        
+
+</table>
+    
+{% endblock body %}
+
+
+
+    

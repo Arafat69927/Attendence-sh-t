@@ -1,0 +1,43 @@
+{% extends 'base/base.html' %}
+
+{% block body %}
+
+<h1>Attendance table</h1>
+<form action="" method="post">
+    {% csrf_token %}
+
+<table class="table">
+    <tr>
+        <th>SL</th>
+        <th>Name</th>
+        <th>Course</th>
+        <th>Status</th>
+        
+    </tr>
+
+{% for s in students %}
+ 
+    
+    <tr>
+        <th>{{forloop.counter}}</th>
+        <th>{{s.name}}</th>
+        <th>{{s.course.name}}</th>
+        <th>
+            
+            <input type="radio" name="student_{{s.id}}" value="Absent" class="form_control" checked>
+            <label for="">Absent</label>
+            
+            <input type="radio" name="student_{{s.id}}" value="Present" class="form_control" checked>
+            <label for="">Present</label>
+        </th>
+    </tr>
+   
+{% endfor %}
+</table>
+<input type="submit"  name="" class="btn btn-primary" id="">
+</form>
+{% endblock body %}
+
+
+
+    
